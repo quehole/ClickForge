@@ -1,0 +1,253 @@
+<Window x:Class="ClickForge.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ClickForge" Height="760" Width="1120"
+        MinHeight="680" MinWidth="960"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource AppBackground}"
+        Foreground="{StaticResource TextPrimary}"
+        FontFamily="Segoe UI" ResizeMode="CanResize">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#282136"/>
+            <Setter Property="Foreground" Value="#F4F0FF"/>
+            <Setter Property="BorderBrush" Value="#3A304B"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="9" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="Background" Value="#382B50"/>
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="#8B5CF6"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface" Property="Background" Value="#4A3470"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.42"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#100D16"/>
+            <Setter Property="Foreground" Value="#F4F0FF"/>
+            <Setter Property="BorderBrush" Value="#3A304B"/>
+            <Setter Property="CaretBrush" Value="#B99AFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="11,8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#100D16"/>
+            <Setter Property="Foreground" Value="#F4F0FF"/>
+            <Setter Property="BorderBrush" Value="#3A304B"/>
+            <Setter Property="Padding" Value="9,7"/>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="#17131F"/>
+            <Setter Property="Foreground" Value="#F4F0FF"/>
+            <Setter Property="Padding" Value="9,7"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#D9D0E8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#D9D0E8"/>
+            <Setter Property="Margin" Value="0,0,18,0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="22"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="48" Height="48" CornerRadius="14" Background="#261B3A"
+                        BorderBrush="#594078" BorderThickness="1">
+                    <TextBlock Text="C" FontSize="27" FontWeight="Bold" Foreground="#B99AFF"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="ClickForge" FontSize="26" FontWeight="Bold"/>
+                    <TextBlock Text="PRECISION AUTO CLICKER" FontSize="10" Foreground="{StaticResource TextMuted}"
+                               FontWeight="Bold" Margin="1,3,0,0"/>
+                </StackPanel>
+            </StackPanel>
+            <Border Grid.Column="1" Background="#15121D" BorderBrush="{StaticResource PanelBorder}"
+                    BorderThickness="1" CornerRadius="10" Padding="14,10" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#777080" Margin="0,0,9,0"/>
+                    <TextBlock x:Name="StatusText" Text="IDLE" FontSize="11" FontWeight="Bold"
+                               Foreground="#BDB4CA"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.12*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="0.88*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <Border Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource PanelBorder}"
+                        BorderThickness="1" CornerRadius="15" Padding="23">
+                    <StackPanel>
+                        <TextBlock Text="CLICK CONFIGURATION" Foreground="{StaticResource AccentLight}" FontSize="11"
+                                   FontWeight="Bold" Margin="0,0,0,18"/>
+                        <TextBlock Text="Mouse button" Foreground="{StaticResource TextMuted}" Margin="0,0,0,7"/>
+                        <ComboBox x:Name="MouseButtonBox" SelectedIndex="0" Height="40">
+                            <ComboBoxItem Content="Left click"/>
+                            <ComboBoxItem Content="Right click"/>
+                            <ComboBoxItem Content="Middle click"/>
+                        </ComboBox>
+
+                        <TextBlock Text="Click interval" Foreground="{StaticResource TextMuted}" Margin="0,19,0,7"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions>
+                            <TextBox x:Name="IntervalBox" Text="100" Height="40"/>
+                            <TextBlock Grid.Column="1" Text="milliseconds" Foreground="{StaticResource TextMuted}"
+                                       VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12"/>
+                        </Grid>
+                        <TextBlock Text="100 ms = 10 clicks per second" Foreground="#8E849C"
+                                   FontSize="11" Margin="0,6,0,0"/>
+
+                        <Border Height="1" Background="{StaticResource PanelBorder}" Margin="0,22,0,18"/>
+                        <TextBlock Text="CLICK POSITION" Foreground="{StaticResource AccentLight}" FontSize="11"
+                                   FontWeight="Bold" Margin="0,0,0,14"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="CurrentPositionRadio" Content="Current cursor" IsChecked="True"
+                                         GroupName="Position" Checked="PositionChanged"/>
+                            <RadioButton x:Name="FixedPositionRadio" Content="Fixed coordinates"
+                                         GroupName="Position" Checked="PositionChanged"/>
+                        </StackPanel>
+                        <Grid x:Name="CoordinatesPanel" Margin="0,13,0,0" IsEnabled="False">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="XBox" Text="0" Height="38"/>
+                            <TextBox x:Name="YBox" Grid.Column="2" Text="0" Height="38"/>
+                            <Button Grid.Column="3" Content="Capture" Margin="10,0,0,0" Padding="12,8"
+                                    Click="CapturePosition_Click"/>
+                        </Grid>
+                        <TextBlock Text="Move the pointer to the target, then select Capture."
+                                   Foreground="#8E849C" FontSize="11" Margin="0,7,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource PanelBorder}"
+                        BorderThickness="1" CornerRadius="15" Padding="23" Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="RUN LIMITS" Foreground="{StaticResource AccentLight}" FontSize="11"
+                                   FontWeight="Bold" Margin="0,0,0,16"/>
+                        <CheckBox x:Name="LimitCheck" Content="Stop after a specific number of clicks"
+                                  Checked="LimitChanged" Unchecked="LimitChanged"/>
+                        <Grid x:Name="LimitPanel" Margin="0,12,0,0" IsEnabled="False">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBox x:Name="LimitBox" Text="1000" Height="38"/>
+                            <TextBlock Grid.Column="1" Text="clicks" Foreground="{StaticResource TextMuted}"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <Border Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource PanelBorder}"
+                        BorderThickness="1" CornerRadius="15" Padding="23">
+                    <StackPanel>
+                        <TextBlock Text="SESSION" Foreground="{StaticResource AccentLight}" FontSize="11"
+                                   FontWeight="Bold" Margin="0,0,0,18"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="TOTAL CLICKS" Foreground="{StaticResource TextMuted}" FontSize="10"
+                                           FontWeight="Bold"/>
+                                <TextBlock x:Name="ClickCountText" Text="0" FontSize="35" FontWeight="Bold" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="CURRENT CPS" Foreground="{StaticResource TextMuted}" FontSize="10"
+                                           FontWeight="Bold"/>
+                                <TextBlock x:Name="CpsText" Text="0.0" FontSize="35" FontWeight="Bold" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <Border Height="1" Background="{StaticResource PanelBorder}" Margin="0,20,0,17"/>
+                        <TextBlock Text="HOTKEYS" Foreground="{StaticResource AccentLight}" FontSize="11"
+                                   FontWeight="Bold" Margin="0,0,0,12"/>
+                        <Grid Margin="0,0,0,9">
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Start / pause"/>
+                            <Border Grid.Column="1" Background="#292238" CornerRadius="5" Padding="9,4">
+                                <TextBlock Text="F6" FontWeight="Bold" Foreground="#C9B3FF"/>
+                            </Border>
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Emergency stop"/>
+                            <Border Grid.Column="1" Background="#292238" CornerRadius="5" Padding="9,4">
+                                <TextBlock Text="F7" FontWeight="Bold" Foreground="#C9B3FF"/>
+                            </Border>
+                        </Grid>
+                        <TextBlock Text="Hotkeys work while ClickForge is open."
+                                   Foreground="#8E849C" FontSize="11" Margin="0,13,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource PanelBorder}"
+                        BorderThickness="1" CornerRadius="15" Padding="23" Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="CONTROLS" Foreground="{StaticResource AccentLight}" FontSize="11"
+                                   FontWeight="Bold" Margin="0,0,0,15"/>
+                        <Button x:Name="StartButton" Content="▶   Start clicking" Background="#7544D4"
+                                BorderBrush="#9368E8" Height="49" FontSize="14" Click="Start_Click"/>
+                        <Button x:Name="StopButton" Content="■   Stop" Margin="0,10,0,0"
+                                Height="43" Click="Stop_Click" IsEnabled="False"/>
+                        <Button Content="Reset session counter" Margin="0,10,0,0" Height="39"
+                                Click="Reset_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#211A2D" BorderBrush="#46365E" BorderThickness="1"
+                        CornerRadius="12" Padding="15" Margin="0,16,0,0">
+                    <TextBlock Text="F7 immediately stops the active session. Keep ClickForge open to use its hotkeys."
+                               TextWrapping="Wrap" Foreground="#C7B9DC" FontSize="11" LineHeight="17"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,17,0,0">
+            <TextBlock Text="ClickForge  •  Windows desktop" Foreground="#756B82" FontSize="11"
+                       VerticalAlignment="Center"/>
+            <TextBlock x:Name="FooterMessage" Text="Ready" Foreground="#A99DB8" FontSize="11"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+    </Grid>
+</Window>
